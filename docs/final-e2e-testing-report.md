@@ -6,6 +6,8 @@ Date: November 28, 2026 (Asia/Bangkok). CSC350 deadline: November 30, 2026.
 
 **Publication note:** raw live JSON/screenshot evidence remains local and is excluded from the proposed release. Links to that evidence are local audit references, not published artifacts. The approved release manifest includes only selected mock evidence. See [remote schema comparison](security-schema-verification.md) for the supplied database snapshot assessment.
 
+**Production follow-up:** the approved app is now deployed. See [production release report](production-release-report.md) for the successful hosted build, six anonymous browser checks, HTTP/cache/access smoke tests and their limits. This does not certify the unperformed live write lifecycle.
+
 ## Initial audit outcome (before approved fixes/live fixture)
 
 **Functional browser checks passed in the tested scope; accessibility findings and live-write verification remain open.** The original 179 automated tests, TypeScript, ESLint, Webpack production build and npm audit passed. This report does not certify deployment or a live Supabase product-write lifecycle.

@@ -163,6 +163,7 @@ docs/phase2b-database-foundation.md
 docs/phase2b-supabase-setup.md
 docs/phase3a-qa.md
 docs/presentation-guide.md
+docs/production-release-report.md
 docs/refactor-final-report.md
 docs/release-approval-plan.md
 docs/release-file-manifest.txt

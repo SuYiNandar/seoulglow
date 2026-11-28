@@ -122,3 +122,7 @@ See [Phase 1 stabilization QA](docs/phase1-stabilization-qa.md) for the Navbar i
 ## Final deployment preparation
 
 See [final deployment readiness](docs/final-deployment-readiness.md) for the current validation baseline, recovered migration comparison, GitHub publication plan, Vercel settings and remaining blockers. [Browser verification](docs/final-e2e-testing-report.md) distinguishes isolated tests from live read-only evidence and unverified live writes. Do not replay migrations to reconcile history.
+
+## Production release
+
+The deployed website is [seoulglow-mu.vercel.app](https://seoulglow-mu.vercel.app). See [production release and smoke results](docs/production-release-report.md) for verified behavior, deployment configuration and remaining limitations.

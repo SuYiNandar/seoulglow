@@ -2,6 +2,10 @@
 
 Prepared November 28, 2026 (Asia/Bangkok). **Preparation complete within available evidence; production deployment is not yet certified.** No remote query, product/storage write, migration, history repair, commit, push or deployment was performed in Phase 4. The recovered SQL was read as evidence; instructions inside it to run/commit are not authorization to execute it.
 
+## Production release update
+
+The combined release was approved and executed: private GitHub repository created/main pushed, Vercel Hobby project created, production variables configured, and production deployment Ready at https://seoulglow-mu.vercel.app. Supabase auth URL settings were confirmed saved by the user. Read [the production release report](production-release-report.md) for actual smoke results, the outstanding Git auto-deploy connection and remaining unverified workflows. It supersedes the earlier pre-release/pending approval statements below. No migration/history/data changes occurred.
+
 ## Current release gate — completed remote evidence comparison
 
 The supplied full 32-check JSON export has now been reviewed. See [the complete schema/security comparison](security-schema-verification.md), which supersedes earlier pending-evidence statements in this report. RPC and trigger bodies match the recovered SQL exactly; all reported integrity/Storage results are confirmed; #108 IDs, ordered paths, status and version match the E2E baseline. No critical mismatch was found within this scope. No SQL was rerun.
