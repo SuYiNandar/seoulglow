@@ -1,0 +1,513 @@
+{
+  "mode": "browser UI with isolated mock Supabase; NOT live database/RLS",
+  "checks": [
+    {
+      "name": "Anonymous admin page redirects; admin GET/POST/PATCH return 401",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer login through UI; admin page and API denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin login through UI and real application guards with mock provider",
+      "status": "PASS"
+    },
+    {
+      "name": "Make primary preserves all three Storage paths without an upload",
+      "status": "PASS"
+    },
+    {
+      "name": "Reordered images persist after actual page reload and editor reopening",
+      "status": "PASS"
+    },
+    {
+      "name": "Replace one image, remove one, persist remaining paths and clean only unused objects",
+      "status": "PASS"
+    },
+    {
+      "name": "Create draft product through UI with image upload; update name and price",
+      "status": "PASS"
+    },
+    {
+      "name": "Draft private image denied anonymously and allowed to admin with no-store; optimizer denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Draft to active synchronizes shop, detail page and public image access",
+      "status": "PASS"
+    },
+    {
+      "name": "Active to draft hides storefront and revokes fresh anonymous image requests",
+      "status": "PASS"
+    },
+    {
+      "name": "Retirement through UI preserves identity/images and disables edit",
+      "status": "PASS"
+    },
+    {
+      "name": "Oversize UI rejection preserves selection and does not send POST; API returns 413",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard opens modal, contains page focus, selects primary and Escape restores focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Wishlist keyboard action and accessible name match in both toggle states",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "requestFailures": [
+    {
+      "path": "/_next/image",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/auth/session",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/_next/image",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/_next/image",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/admin/products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/favicon.ico",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/admin",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/admin/orders",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/admin/customers",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/admin/reviews",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/auth/session",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "accessibility": [
+    {
+      "page": "wishlist-remove-state",
+      "violations": []
+    },
+    {
+      "page": "wishlist-add-state",
+      "violations": []
+    },
+    {
+      "page": "home-desktop",
+      "violations": []
+    },
+    {
+      "page": "shop-desktop",
+      "violations": []
+    },
+    {
+      "page": "detail-desktop",
+      "violations": []
+    },
+    {
+      "page": "admin-desktop",
+      "violations": []
+    },
+    {
+      "page": "home-mobile",
+      "violations": []
+    },
+    {
+      "page": "shop-mobile",
+      "violations": []
+    },
+    {
+      "page": "detail-mobile",
+      "violations": []
+    },
+    {
+      "page": "admin-mobile",
+      "violations": []
+    }
+  ],
+  "responsive": [
+    {
+      "width": 1440,
+      "page": "home",
+      "viewport": 1440,
+      "document": 1440,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "page": "shop",
+      "viewport": 1440,
+      "document": 1440,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "page": "detail",
+      "viewport": 1440,
+      "document": 1440,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "page": "admin",
+      "viewport": 1440,
+      "document": 1440,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "page": "home",
+      "viewport": 768,
+      "document": 768,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "page": "shop",
+      "viewport": 768,
+      "document": 768,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "page": "detail",
+      "viewport": 768,
+      "document": 768,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "page": "admin",
+      "viewport": 768,
+      "document": 768,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "page": "home",
+      "viewport": 390,
+      "document": 390,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "page": "shop",
+      "viewport": 390,
+      "document": 390,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "page": "detail",
+      "viewport": 390,
+      "document": 390,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "page": "admin",
+      "viewport": 390,
+      "document": 390,
+      "pass": true
+    },
+    {
+      "width": 375,
+      "page": "home",
+      "viewport": 375,
+      "document": 375,
+      "pass": true
+    },
+    {
+      "width": 375,
+      "page": "shop",
+      "viewport": 375,
+      "document": 375,
+      "pass": true
+    },
+    {
+      "width": 375,
+      "page": "detail",
+      "viewport": 375,
+      "document": 375,
+      "pass": true
+    },
+    {
+      "width": 375,
+      "page": "admin",
+      "viewport": 375,
+      "document": 375,
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "mock-anonymous-admin-login.png",
+    "mock-customer-denied.png",
+    "mock-admin-products-desktop.png",
+    "mock-primary-reordered.png",
+    "mock-reordered-editor-refresh.png",
+    "mock-replace-remove-persisted.png",
+    "mock-active-storefront-detail.png",
+    "mock-retired-product.png",
+    "mock-oversize-feedback.png",
+    "mock-keyboard-dialog.png",
+    "mock-home-desktop.png",
+    "mock-shop-desktop.png",
+    "mock-detail-desktop.png",
+    "mock-admin-desktop.png",
+    "mock-home-tablet.png",
+    "mock-shop-tablet.png",
+    "mock-detail-tablet.png",
+    "mock-admin-tablet.png",
+    "mock-home-mobile.png",
+    "mock-shop-mobile.png",
+    "mock-detail-mobile.png",
+    "mock-admin-mobile.png",
+    "mock-home-small-mobile.png",
+    "mock-shop-small-mobile.png",
+    "mock-detail-small-mobile.png",
+    "mock-admin-small-mobile.png"
+  ],
+  "keyboard": {
+    "initialFocus": {
+      "id": "",
+      "tag": "BUTTON",
+      "label": "Close dialog"
+    },
+    "productNameFocused": false,
+    "focusTrapped": false,
+    "focusSequence": [
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-name",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-card-name",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-brand",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-category",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-price",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "SELECT",
+        "id": "product-status",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "TEXTAREA",
+        "id": "product-description",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-image-files",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "BUTTON",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Remove image 1",
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Remove image 2",
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "BUTTON",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "BUTTON",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": false,
+        "tag": "BODY",
+        "id": "",
+        "label": null,
+        "documentFocused": false,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "DIALOG",
+        "id": "",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close dialog",
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-name",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-card-name",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-brand",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-category",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "INPUT",
+        "id": "product-price",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      },
+      {
+        "inside": true,
+        "tag": "SELECT",
+        "id": "product-status",
+        "label": null,
+        "documentFocused": true,
+        "modal": true
+      }
+    ],
+    "radioKeyboard": true,
+    "focusRestored": true,
+    "backgroundFocusEscaped": false
+  },
+  "wishlistRemoveSemantics": "- 'button \"Remove from Wishlist: E2E active fixture\" [pressed]': Remove from Wishlist",
+  "wishlistAddSemantics": "- 'button \"Add to Wishlist: E2E active fixture\"': Add to Wishlist"
+}

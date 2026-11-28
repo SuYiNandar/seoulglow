@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+*.key
+.aws/
+.npmrc
 
 # debug
 npm-debug.log*
@@ -32,6 +35,11 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# supabase local state
+/supabase/.temp/
+/supabase/.branches/
 
 # vercel
 .vercel
@@ -39,3 +47,30 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Browser authentication state and generated test reports
+**/playwright/.auth/
+**/storage-state*.json
+**/storageState*.json
+**/auth-state*.json
+**/authState*.json
+/test-results/
+/playwright-report/
+/blob-report/
+/docs/e2e-evidence/*.har
+/docs/e2e-evidence/*.zip
+/docs/e2e-evidence/*.log
+
+# Local browser profiles must never be included in source/deployment uploads
+/browser-profile/
+/chrome-profile/
+/seoulglow-chrome/
+/seoulglow-cdp/
+
+# Raw remote verification exports and private live browser evidence stay local
+**/seoulglow-verification-result*.json
+**/seoulglow-verification-result*.txt
+/docs/e2e-evidence/live*.json
+/docs/e2e-evidence/live*.png
+/docs/e2e-evidence/initial-*
+/docs/e2e-evidence/mock-failure.png

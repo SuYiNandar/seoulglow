@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-28",
+  "timezone": "Asia/Bangkok",
+  "node": "v24.19.0",
+  "next": "16.4.6",
+  "playwright": "1.65.1",
+  "axe": "4.14.1",
+  "product108SnapshotAgreement": "PASS: public database ordered paths equal authenticated app ordered paths",
+  "sourceHashes": {
+    "lib/auth/guards.ts": "4c2feddd28917171b6cec8807365e13f3ff4a1ca0df62ab789e510e7b240fc55",
+    "lib/auth/context.ts": "a1018f887cc7db9139d6e70a88be893a460596a213e007cfd7583ddf2e2bd342",
+    "lib/http/same-origin.ts": "dcf1397019caa4c713586afbc6c4a8b87941b8a573db4059b5e6c7f633cefce7",
+    "app/admin/layout.tsx": "963b43794918868753cad69a19d51f0721f85605582e5420f3aa53698ba4cd58",
+    "app/admin/products/page.tsx": "dc935e6429eda8f59982d0a01670b515cbeb120317cf91498a06bd4f15e578de",
+    "lib/product-images/admin-api.ts": "406912e28a47b756ed41140872170ed6ccf9faf7992db0da8ddbfcc6009a1d81",
+    "lib/product-images/admin-client.ts": "21c4eb3a01553c748949ae61843829f9ce0570c8faa1d089d57683e04aa544ee",
+    "app/api/product-images/file/[...path]/route.ts": "2c6addf6a81f289b18694cb564e41cd5849a81fe66e485a5c73931647374afd8",
+    "supabase/migrations/20261119000100_product_image_management.sql": "2a6426f3765434fbcafc49ffa2ea8b61e1cc061f5552b17813c00eaaa965068f"
+  }
+}
