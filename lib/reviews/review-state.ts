@@ -1,6 +1,6 @@
 import { sameReview, type Review, type ReviewChanges } from "@/lib/stored-data";
 
-export type ReviewEditor = ReviewChanges & { productId: number; original: Review };
+export type ReviewEditor = ReviewChanges & { productId: number; ownerId?: string | null; original: Review };
 
 export const EDIT_VALIDATION_ERROR =
   "Choose a rating from 1 to 5 and enter a comment of 1 to 1,000 characters.";

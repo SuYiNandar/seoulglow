@@ -2,7 +2,7 @@
 
 A Korean beauty shop built as a Computer Science student project with Next.js App Router, React, TypeScript, and Tailwind CSS. Prices are displayed in Thai baht.
 
-This is an academic demo. Checkout does not charge money, and cart, orders, and reviews stay in the browser. The public catalog reads active products from Supabase. Supabase Auth provides cookie-based sign-in. Signed-in wishlists use the existing Supabase `wishlist_items` table and are isolated by verified user ID and RLS; guests must sign in to save favorites. Admin product/image CRUD requires the image-management migration; other admin sections use simulated in-memory data.
+This is an academic demo. Checkout does not charge money, and cart and demo orders stay in the browser. Customer reviews use Supabase, with clearly labelled read-only sample reviews. The public catalog reads active products from Supabase. Supabase Auth provides cookie-based sign-in. Signed-in wishlists use the existing Supabase `wishlist_items` table and are isolated by verified user ID and RLS; guests must sign in to save favorites. Admin product/image CRUD requires the image-management migration; the admin customer directory reads registered customer-role profiles through a read-only API. Admin orders and dashboard metrics use simulated in-memory data. The admin review directory reads shared reviews and labelled samples; hide/restore controls are unavailable under current RLS permissions.
 
 Start with the [documentation index](docs/README.md). For the live code examination, use the [Code Viva Study Guide](docs/CODE-VIVA-STUDY-GUIDE.md), reviewed against sanitized source commit `ed10221`. The [production release record](docs/production-release-report.md), [browser verification report](docs/final-e2e-testing-report.md#current-completion-matrix), and [schema/security comparison](docs/security-schema-verification.md) distinguish completed checks from unverified live write workflows. Historical reports are retained under `docs/archive/`; do not replay migrations or setup SQL based on them.
 
@@ -66,7 +66,7 @@ The tests run with Node's built-in test runner and the existing TypeScript compi
 
 Supabase sessions are stored in cookies by `@supabase/ssr`. The root proxy refreshes expiring sessions, but authorization is always rechecked on the server with `supabase.auth.getUser()` and the caller's `public.profiles.role`. Anonymous users are redirected to `/login`; signed-in customers are redirected to `/unauthorized`. Every Admin API route independently returns `401`, `403`, or `503` through `requireAdminApi()`.
 
-Admin pages, auth pages, and auth/admin API responses send `Cache-Control: no-store`. The dashboard's records and mutations remain an isolated client-side demo and are not written to Supabase. Customer cart, checkout, order history, and reviews remain browser-local.
+Admin pages, auth pages, and auth/admin API responses send `Cache-Control: no-store`. The admin customer directory reads `profiles` through an admin-guarded, no-store GET endpoint. It supports search, join-date/name sorting and read-only details. Seven display-only demo profiles are explicitly labelled and counted separately; they are not Supabase Auth accounts and are never inserted into the database. Account status, order count and lifetime value are shown as unavailable; account-linked customer orders are not implemented. No customer edit/delete/role-change endpoint is provided. The dashboard's records and mutations remain an isolated client-side demo and are not written to Supabase. Customer cart, checkout and order history remain browser-local. Reviews use authenticated author ownership and the existing Supabase review policies.
 
 ## How the important parts work
 
@@ -96,9 +96,9 @@ This is concurrency protection, not a database transaction or permanent duplicat
 
 ### Reviews and editing
 
-`ProductReviews` owns the form state and save/delete/edit actions. `ReviewEditForm` only renders the editing controls and calls the callbacks it receives. `ProductRating` reads the same shared reviews and calculates their average.
+`ProductReviews` owns the form state and save/delete/edit actions. Registered users submit reviews through `/api/reviews`; the existing database trigger supplies trusted authorship. Public feeds exclude hidden reviews except an author’s own private view. Admin reads use `/api/admin/reviews`. Demo samples are labelled, read-only source data, never inserted into the remote database. Legacy browser review values remain untouched and are not automatically published or assigned to an account. `ReviewEditForm` only renders the editing controls and calls the callbacks it receives. `ProductRating` reads the same shared reviews and calculates their average.
 
-An edit keeps a copy of the review as it was when editing started. Just before saving, `applyReviewEdit` compares that copy with the latest saved review. A changed or deleted review produces a conflict instead of an overwrite. “Load latest version” replaces the unsaved draft only when the customer requests it.
+An edit keeps a copy of the review as it was when editing started. Just before saving, `applyReviewEdit` compares that copy with the latest snapshot. Database edits and deletions additionally match the verified user ID and expected `updated_at` value. A changed or deleted review produces a conflict instead of an overwrite. “Load latest version” replaces the unsaved draft only when the customer requests it.
 
 ### Why the storage code is more careful than a normal form
 
@@ -109,13 +109,13 @@ An edit keeps a copy of the review as it was when editing started. Just before s
 - **Web Locks:** Supported browsers serialize writes from different tabs. The fallback re-reads immediately before writing but cannot guarantee atomic writes across tabs.
 - **Busy refs and state:** A ref blocks a second action immediately, before React has re-rendered. State controls disabled buttons and visible feedback. Both serve a purpose.
 
-The local cart, order and review keys stay unchanged: `seoulglow-cart`, `seoulglow-orders`, and `seoulglow-reviews-{productId}`. The legacy `seoulglow-wishlist` value is preserved untouched but is no longer displayed or automatically assigned to an account. Wishlist requests use the signed-in identity; login/logout notifications clear the previous view across tabs, and stale responses are discarded.
+The local cart, order and review keys stay unchanged: `seoulglow-cart`, `seoulglow-orders`. Legacy `seoulglow-reviews-{productId}` values are preserved but no longer serve the shared review UI. The legacy `seoulglow-wishlist` value is preserved untouched but is no longer displayed or automatically assigned to an account. Wishlist requests use the signed-in identity; login/logout notifications clear the previous view across tabs, and stale responses are discarded.
 
 ## Before presenting the project
 
 Run the checks above, then use a fresh browser profile to test checkout and add/edit/delete reviews, including a conflict between two tabs. Check 375px, 768px, and 1440px widths. Keep existing browser data intact.
 
-Remaining limitations include browser-local cart, customer orders and reviews, simulated Admin Dashboard data, basic checkout-field validation, external browser tooling without an integrated CI browser/visual test suite, and no application-level auth rate limiting. The pink/beige interface deliberately uses a light color scheme so form text stays readable when the operating system prefers dark mode.
+Remaining limitations include browser-local cart and customer orders, simulated Admin Dashboard data, basic checkout-field validation, external browser tooling without an integrated CI browser/visual test suite, and no application-level auth rate limiting. The pink/beige interface deliberately uses a light color scheme so form text stays readable when the operating system prefers dark mode.
 
 See [Phase 1 stabilization QA](docs/archive/phases/phase1-stabilization-qa.md) for the Navbar investigation, Git protection notes, and repeatable Mac browser checks.
 

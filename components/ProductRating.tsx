@@ -55,6 +55,7 @@ export default function ProductRating({ productId }: ProductRatingProps) {
           : "reviews"}
         )
       </span>
+      {reviews.some(review => review.source === "demo") && <span className="text-xs text-gray-600">Includes demo reviews</span>}
       {error && <p role="status" className="w-full text-xs text-red-600">{error}</p>}
     </div>
   );

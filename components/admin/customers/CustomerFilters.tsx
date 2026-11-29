@@ -1,5 +1,4 @@
-import type { AdminCustomerStatus } from "@/data/admin-demo";
-import type { AdminCustomerSort } from "@/lib/admin-demo";
+import type { CustomerSort } from "@/lib/admin-customers/types";
 import {
   adminCardClass,
   adminGhostButtonClass,
@@ -8,24 +7,20 @@ import {
 
 type CustomerFiltersProps = {
   search: string;
-  status: AdminCustomerStatus | "all";
-  sort: AdminCustomerSort;
+  sort: CustomerSort;
   resultCount: number;
   totalCount: number;
   onSearchChange: (value: string) => void;
-  onStatusChange: (value: AdminCustomerStatus | "all") => void;
-  onSortChange: (value: AdminCustomerSort) => void;
+  onSortChange: (value: CustomerSort) => void;
   onClear: () => void;
 };
 
 export function renderCustomerFilters({
   search,
-  status,
   sort,
   resultCount,
   totalCount,
   onSearchChange,
-  onStatusChange,
   onSortChange,
   onClear,
 }: CustomerFiltersProps) {
@@ -49,17 +44,8 @@ export function renderCustomerFilters({
           <label htmlFor="customer-status-filter" className="sr-only">
             Filter by customer status
           </label>
-          <select
-            id="customer-status-filter"
-            value={status}
-            onChange={(event) =>
-              onStatusChange(event.target.value as AdminCustomerStatus | "all")
-            }
-            className={adminInputClass}
-          >
-            <option value="all">All statuses</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
+          <select id="customer-status-filter" disabled className={adminInputClass} aria-label="Customer status unavailable">
+            <option>Account status unavailable</option>
           </select>
         </div>
         <div>
@@ -70,12 +56,11 @@ export function renderCustomerFilters({
             id="customer-sort"
             value={sort}
             onChange={(event) =>
-              onSortChange(event.target.value as AdminCustomerSort)
+              onSortChange(event.target.value as CustomerSort)
             }
             className={adminInputClass}
           >
             <option value="joined-desc">Newest joined</option>
-            <option value="spend-desc">Highest lifetime value</option>
             <option value="name-asc">Name A–Z</option>
           </select>
         </div>

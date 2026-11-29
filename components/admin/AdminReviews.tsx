@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useAdminDemo } from "@/context/AdminDemoContext";
+import { useReviews } from "@/lib/reviews/use-admin-reviews";
 import {
   filterAdminReviews,
   getAdminReviewMetrics,
@@ -18,7 +18,7 @@ import { renderReviewCatalog } from "@/components/admin/reviews/ReviewCatalog";
 import { renderReviewFilters } from "@/components/admin/reviews/ReviewFilters";
 
 export default function AdminReviews() {
-  const { reviews } = useAdminDemo();
+  const { reviews, loading, error, reload } = useReviews();
   const [search, setSearch] = useState("");
   const [rating, setRating] = useState<number | "all">("all");
   const [visibility, setVisibility] = useState<
@@ -33,7 +33,7 @@ export default function AdminReviews() {
     visibility,
     sort,
   });
-  const selected = reviews.find((review) => review.id === selectedId);
+  const selected = !loading && !error ? reviews.find((review) => review.id === selectedId) : null;
   const metrics = getAdminReviewMetrics(reviews);
 
   function clearFilters() {
@@ -48,7 +48,7 @@ export default function AdminReviews() {
       <AdminPageHeader
         eyebrow="Moderation"
         title="Reviews"
-        description="Review fictional feedback, spot low ratings, and practice hiding or restoring reviews without changing storefront browser data."
+        description="Shared customer feedback and labelled sample reviews. This directory is read-only; visibility changes require separately approved database permissions."
       />
 
       <section
@@ -57,24 +57,24 @@ export default function AdminReviews() {
       >
         <AdminStatCard
           label="Reviews"
-          value={String(metrics.reviewCount)}
-          detail="Sample moderation records"
+          value={loading || error ? "—" : String(metrics.reviewCount)}
+          detail="Database reviews and labelled samples"
         />
         <AdminStatCard
           label="Visible"
-          value={String(metrics.visibleCount)}
-          detail="Shown as normal demo reviews"
+          value={loading || error ? "—" : String(metrics.visibleCount)}
+          detail="Visible feedback, including labelled samples"
           tone="sage"
         />
         <AdminStatCard
           label="Hidden"
-          value={String(metrics.hiddenCount)}
-          detail="Marked hidden in this demo session"
+          value={loading || error ? "—" : String(metrics.hiddenCount)}
+          detail="Hidden from the public product feed"
           tone="sand"
         />
         <AdminStatCard
           label="Average rating"
-          value={metrics.averageRating.toFixed(1)}
+          value={loading || error ? "—" : metrics.averageRating.toFixed(1)}
           detail={`${metrics.lowRatingCount} reviews rated 2 or lower`}
           tone="plum"
         />
@@ -94,7 +94,11 @@ export default function AdminReviews() {
         onClear: clearFilters,
       })}
 
-      {filtered.length === 0 ? (
+      {loading || error ? (
+        <AdminEmptyState title={loading ? "Loading reviews" : "Reviews could not be loaded"}
+          description={error ?? "Reading shared reviews…"}
+          action={error ? <button type="button" onClick={reload} className={adminSecondaryButtonClass}>Try again</button> : undefined} />
+      ) : filtered.length === 0 ? (
         <AdminEmptyState
           title="No matching reviews"
           description="Try a different search, rating, or visibility setting."

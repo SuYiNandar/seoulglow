@@ -1,4 +1,4 @@
-import type { AdminReview } from "@/data/admin-demo";
+import type { DirectoryReview } from "@/lib/reviews/shared";
 import { formatAdminDate } from "@/lib/admin-demo";
 import AdminStatusBadge from "@/components/admin/AdminStatusBadge";
 import {
@@ -9,7 +9,7 @@ import {
 import RatingStars from "@/components/admin/reviews/RatingStars";
 
 type ReviewCatalogProps = {
-  reviews: AdminReview[];
+  reviews: DirectoryReview[];
   onView: (id: string) => void;
 };
 
@@ -20,7 +20,7 @@ export function renderReviewCatalog({ reviews, onView }: ReviewCatalogProps) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[920px] text-left text-sm">
             <caption className="sr-only">
-              Demo review moderation queue
+              Shared reviews and labelled read-only samples
             </caption>
             <thead className="bg-[#FCF8F5] text-[10px] uppercase tracking-[0.14em] text-[#8A7872]">
               <tr>
@@ -50,6 +50,7 @@ export function renderReviewCatalog({ reviews, onView }: ReviewCatalogProps) {
                   <td className="max-w-xs px-5 py-4">
                     <p className="font-semibold text-[#43353A]">
                       {review.authorName}
+                  {review.source === "demo" && <span className="ml-2 text-xs font-normal text-[#704A58]">Demo review</span>}
                     </p>
                     <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#7B6C67]">
                       {review.comment}
@@ -97,6 +98,7 @@ export function renderReviewCatalog({ reviews, onView }: ReviewCatalogProps) {
               <div>
                 <p className="text-sm font-semibold text-[#43353A]">
                   {review.authorName}
+                  {review.source === "demo" && <span className="ml-2 text-xs font-normal text-[#704A58]">Demo review</span>}
                 </p>
                 <p className="mt-1 text-xs text-[#8A7872]">
                   {formatAdminDate(review.createdAt)}

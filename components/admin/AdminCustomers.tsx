@@ -1,14 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useAdminDemo } from "@/context/AdminDemoContext";
-import type { AdminCustomerStatus } from "@/data/admin-demo";
-import {
-  filterAdminCustomers,
-  formatSatang,
-  getAdminCustomerSummaries,
-  type AdminCustomerSort,
-} from "@/lib/admin-demo";
+import { useCustomers } from "@/lib/admin-customers/use-customers";
+import { filterRegisteredCustomers, type CustomerSort } from "@/lib/admin-customers/types";
 import {
   AdminEmptyState,
   AdminPageHeader,
@@ -20,111 +14,39 @@ import { renderCustomerCatalog } from "@/components/admin/customers/CustomerCata
 import { renderCustomerFilters } from "@/components/admin/customers/CustomerFilters";
 
 export default function AdminCustomers() {
-  const { customers, orders } = useAdminDemo();
+  const { customers, loading, error, reload } = useCustomers();
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<AdminCustomerStatus | "all">("all");
-  const [sort, setSort] = useState<AdminCustomerSort>("joined-desc");
+  const [sort, setSort] = useState<CustomerSort>("joined-desc");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  const summaries = getAdminCustomerSummaries(customers, orders);
-  const filtered = filterAdminCustomers(summaries, {
-    search,
-    status,
-    sort,
-  });
-  const selected = summaries.find((customer) => customer.id === selectedId);
-  const activeCount = summaries.filter(
-    (customer) => customer.status === "active",
-  ).length;
-  const inactiveCount = summaries.length - activeCount;
-  const lifetimeValue = summaries.reduce(
-    (total, customer) => total + customer.spentSatang,
-    0,
-  );
+  const filtered = filterRegisteredCustomers(customers, search, sort);
+  const selected = !loading && !error ? customers.find(customer => customer.id === selectedId) : null;
 
   function clearFilters() {
     setSearch("");
-    setStatus("all");
     setSort("joined-desc");
   }
 
   return (
     <div className="space-y-6">
-      <AdminPageHeader
-        eyebrow="Audience"
-        title="Customers"
-        description="A privacy-conscious directory of fictional demo profiles, their storefront activity, and aggregate order value."
-      />
-
-      <section
-        aria-label="Customer metrics"
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-      >
-        <AdminStatCard
-          label="Profiles"
-          value={String(summaries.length)}
-          detail="Fictional demo customers"
-        />
-        <AdminStatCard
-          label="Active"
-          value={String(activeCount)}
-          detail="Available in this demo directory"
-          tone="sage"
-        />
-        <AdminStatCard
-          label="Inactive"
-          value={String(inactiveCount)}
-          detail="Marked inactive in the demo"
-          tone="sand"
-        />
-        <AdminStatCard
-          label="Lifetime value"
-          value={formatSatang(lifetimeValue)}
-          detail="Excludes cancelled demo orders"
-          tone="plum"
-        />
+      <AdminPageHeader eyebrow="Audience" title="Customers"
+        description="Registered customers and clearly labelled demo profiles. Demo profiles are display-only samples, not sign-in accounts. All entries are read-only." />
+      <section aria-label="Customer metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <AdminStatCard label="Profiles" value={loading || error ? "—" : String(customers.filter(customer => customer.source === "database").length)} detail="Registered customer profiles" />
+        <AdminStatCard label="Demo profiles" value={loading || error ? "—" : String(customers.filter(customer => customer.source === "demo").length)} detail="Labelled samples; no login accounts" tone="sage" />
+        <AdminStatCard label="Orders" value="—" detail="Customer checkout remains browser-local" tone="sand" />
+        <AdminStatCard label="Lifetime value" value="—" detail="No account-linked order totals available" tone="plum" />
       </section>
-
-      {renderCustomerFilters({
-        search,
-        status,
-        sort,
-        resultCount: filtered.length,
-        totalCount: summaries.length,
-        onSearchChange: setSearch,
-        onStatusChange: setStatus,
-        onSortChange: setSort,
-        onClear: clearFilters,
-      })}
-
-      {filtered.length === 0 ? (
-        <AdminEmptyState
-          title="No matching customers"
-          description="Try a different name, email, or status."
-          action={
-            <button
-              type="button"
-              onClick={clearFilters}
-              className={adminSecondaryButtonClass}
-            >
-              Reset filters
-            </button>
-          }
-        />
-      ) : (
-        renderCustomerCatalog({
-          customers: filtered,
-          onView: setSelectedId,
-        })
-      )}
-
-      {selected ? (
-        <CustomerDialog
-          key={selected.id}
-          customer={selected}
-          onClose={() => setSelectedId(null)}
-        />
-      ) : null}
+      {renderCustomerFilters({ search, sort, resultCount: filtered.length, totalCount: customers.length,
+        onSearchChange: setSearch, onSortChange: setSort, onClear: clearFilters })}
+      {loading || error ? (
+        <AdminEmptyState title={loading ? "Loading customers" : "Customers could not be loaded"}
+          description={error ?? "Reading registered customer profiles…"}
+          action={error ? <button type="button" onClick={reload} className={adminSecondaryButtonClass}>Try again</button> : undefined} />
+      ) : filtered.length === 0 ? (
+        <AdminEmptyState title="No matching customers" description="Try a different name, email, or customer ID."
+          action={<button type="button" onClick={clearFilters} className={adminSecondaryButtonClass}>Reset filters</button>} />
+      ) : renderCustomerCatalog({ customers: filtered, onView: setSelectedId })}
+      {selected ? <CustomerDialog key={selected.id} customer={selected} onClose={() => setSelectedId(null)} /> : null}
     </div>
   );
 }

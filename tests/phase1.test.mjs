@@ -24,6 +24,8 @@ function loader(overrides = {}) {
     }).outputText;
     const localRequire = (name) => {
       if (Object.hasOwn(overrides, name)) return overrides[name];
+      // Preserve legacy-storage/UI regression fixtures; the shared Supabase adapter has its own tests.
+      if (name === './reviews/shared-store') return { getSharedReviewStore: load('lib/stores/review-store.ts').getReviewStore };
       // Existing UI regressions use a deterministic live-catalog boundary. The
       // actual HTTP adapter and public query are covered in catalog.test.mjs.
       const fixtureProducts = () => load(path.join(root, 'data/products.ts')).products.map(p => ({
@@ -507,7 +509,7 @@ test('edit review: deleted target fails safely and retains draft even when all s
   assert.ok(e.form()); assert.match(text(e.form()), /deleted in another tab/);
   assert.equal(nodes(e.form()).find(n => n.type === 'textarea').props.value, 'My draft');
   assert.equal(e.button(e.form(), 'Save Changes').props.disabled, true);
-  e.button(e.form(), 'Load latest version').props.onClick(); e.reviews.render();
+  await e.button(e.form(), 'Load latest version').props.onClick(); e.reviews.render();
   assert.match(text(e.form()), /deleted in another tab/);
   e.button(e.form(), 'Cancel').props.onClick(); e.reviews.render();
   assert.equal(e.form(), undefined); assert.match(text(e.reviews.tree), /No reviews yet/);
@@ -520,7 +522,7 @@ test('edit review: stale update cannot overwrite newer edit; explicitly loading 
   assert.equal(JSON.parse(e.b.data.get(key))[0].comment, 'Newer tab edit');
   assert.match(text(e.form()), /changed in another tab/);
   assert.equal(nodes(e.form()).find(n => n.type === 'textarea').props.value, 'Old draft');
-  e.button(e.form(), 'Load latest version').props.onClick(); e.reviews.render();
+  await e.button(e.form(), 'Load latest version').props.onClick(); e.reviews.render();
   assert.equal(nodes(e.form()).find(n => n.type === 'textarea').props.value, 'Newer tab edit');
   assert.equal(nodes(e.form()).find(n => n.props?.['aria-label'] === 'Rate 2 out of 5 stars').props['aria-pressed'], true);
   e.setComment('Reviewed the latest version'); await e.save();
@@ -552,7 +554,7 @@ test('edit review: corrupt saved data is never overwritten and loading latest le
   const e = editingSetup(); e.start(); e.setComment('Keep draft');
   const corrupt = JSON.stringify([review('first'), null]); e.b.data.set(key, corrupt); await e.save();
   assert.equal(e.b.data.get(key), corrupt); assert.equal(e.b.writes(), 0); assert.match(text(e.form()), /left untouched/);
-  e.button(e.form(), 'Load latest version').props.onClick(); e.reviews.render();
+  await e.button(e.form(), 'Load latest version').props.onClick(); e.reviews.render();
   assert.equal(nodes(e.form()).find(n => n.type === 'textarea').props.value, 'Keep draft'); assert.equal(e.b.data.get(key), corrupt);
 });
 

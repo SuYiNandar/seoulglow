@@ -1,9 +1,5 @@
-import {
-  formatAdminDate,
-  formatSatang,
-  type AdminCustomerSummary,
-} from "@/lib/admin-demo";
-import AdminStatusBadge from "@/components/admin/AdminStatusBadge";
+import { formatAdminDate } from "@/lib/admin-demo";
+import type { RegisteredCustomer } from "@/lib/admin-customers/types";
 import {
   adminCardClass,
   adminGhostButtonClass,
@@ -12,7 +8,7 @@ import {
 import { initials } from "@/components/admin/customers/initials";
 
 type CustomerCatalogProps = {
-  customers: AdminCustomerSummary[];
+  customers: RegisteredCustomer[];
   onView: (id: string) => void;
 };
 
@@ -26,7 +22,7 @@ export function renderCustomerCatalog({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left text-sm">
             <caption className="sr-only">
-              Fictional demo customer directory
+              Registered customers and labelled demo profiles
             </caption>
             <thead className="bg-[#FCF8F5] text-[10px] uppercase tracking-[0.14em] text-[#8A7872]">
               <tr>
@@ -61,6 +57,7 @@ export function renderCustomerCatalog({
                       <div className="min-w-0">
                         <p className="font-semibold text-[#43353A]">
                           {customer.name}
+                          {customer.source === "demo" && <span className="ml-2 text-xs font-normal text-[#704A58]">Demo customer</span>}
                         </p>
                         <p className="mt-1 break-all text-xs text-[#8A7872]">
                           {customer.email}
@@ -72,13 +69,13 @@ export function renderCustomerCatalog({
                     {formatAdminDate(customer.joinedAt)}
                   </td>
                   <td className="px-4 py-4 tabular-nums text-[#5C4A50]">
-                    {customer.orderCount}
+                    —
                   </td>
                   <td className="px-4 py-4 text-right font-semibold tabular-nums text-[#43353A]">
-                    {formatSatang(customer.spentSatang)}
+                    —
                   </td>
                   <td className="px-4 py-4">
-                    <AdminStatusBadge status={customer.status} />
+                    <span className="text-xs text-[#5C4A50]">Not available</span>
                   </td>
                   <td className="px-5 py-4 text-right">
                     <button
@@ -106,12 +103,13 @@ export function renderCustomerCatalog({
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-[#43353A]">
                   {customer.name}
+                          {customer.source === "demo" && <span className="ml-2 text-xs font-normal text-[#704A58]">Demo customer</span>}
                 </p>
                 <p className="mt-1 break-all text-xs text-[#8A7872]">
                   {customer.email}
                 </p>
                 <div className="mt-2">
-                  <AdminStatusBadge status={customer.status} />
+                  <span className="text-xs text-[#5C4A50]">Not available</span>
                 </div>
               </div>
             </div>
@@ -119,13 +117,13 @@ export function renderCustomerCatalog({
               <div>
                 <dt className="text-[#8A7872]">Orders</dt>
                 <dd className="mt-1 font-semibold text-[#43353A]">
-                  {customer.orderCount}
+                  —
                 </dd>
               </div>
               <div>
                 <dt className="text-[#8A7872]">Lifetime value</dt>
                 <dd className="mt-1 font-semibold text-[#5D3847]">
-                  {formatSatang(customer.spentSatang)}
+                  —
                 </dd>
               </div>
             </dl>

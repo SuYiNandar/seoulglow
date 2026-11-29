@@ -4,6 +4,10 @@ export type Review = {
   rating: number;
   comment: string;
   date: string;
+  source?: "demo" | "database";
+  canEdit?: boolean;
+  isHidden?: boolean;
+  updatedAt?: string;
 };
 
 export type Validation<T> = { data: T[]; invalid: boolean };

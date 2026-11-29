@@ -90,6 +90,8 @@ function isActivePath(pathname: string, href: string) {
 
 export default function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isCustomerDirectory = pathname === "/admin/customers";
+  const isReviewDirectory = pathname === "/admin/reviews";
   const currentLabel =
     adminNav.find((item) => isActivePath(pathname, item.href))?.label ??
     "Admin";
@@ -121,10 +123,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3.5">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#E9C7D2]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C7DDBB]" />
-            Demo workspace
+            {isCustomerDirectory || isReviewDirectory ? "Read-only directory" : "Demo workspace"}
           </p>
           <p className="mt-2 text-xs leading-5 text-[#BFAEAB]">
-            In-memory sample data only. Changes reset on reload.
+            {isCustomerDirectory ? "Registered customer profiles and labelled demo samples. Account changes are not available here." : isReviewDirectory ? "Shared customer feedback and labelled read-only demo reviews." : "In-memory sample data only. Changes reset on reload."}
           </p>
         </div>
 
@@ -163,7 +165,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             <span aria-hidden="true">↗</span>
           </Link>
           <p className="mt-3 px-3 text-[11px] leading-5 text-[#AF9B97]">
-            Product and image saves use Supabase when available. Other metrics and actions use isolated sample data and reset when the page reloads. Only signed-in administrators can open this workspace.
+            Product and image saves use Supabase when available. The customer directory reads registered profiles. Customer reviews are shared, with labelled sample feedback. Order and dashboard demos use isolated sample data and reset when the page reloads. Only signed-in administrators can open this workspace.
           </p>
         </div>
       </aside>
@@ -197,7 +199,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             </div>
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <span className="hidden rounded-full border border-[#DCC9BC] bg-[#FAF2E8] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7B5E3F] sm:inline-flex">
-                Simulated data
+                {isCustomerDirectory ? "Customer profiles" : isReviewDirectory ? "Shared reviews" : "Simulated data"}
               </span>
               <Link
                 href="/"
@@ -245,7 +247,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             <span className="mr-2 inline-flex rounded-full bg-[#2B2226] px-2.5 py-1 align-middle text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F7E9E5]">
               Admin workspace
             </span>
-            Products and images persist when Supabase is available. Orders, customers, reviews and dashboard metrics remain isolated demo data and reset when the page reloads.
+            {isCustomerDirectory ? "Registered profiles are read from Supabase. Demo profiles are labelled display-only samples, not sign-in accounts. Account status and account-linked order totals are not available." : isReviewDirectory ? "Customer feedback is shared with product pages. Demo reviews are labelled samples. This directory is read-only under the current database permissions." : "Products and images persist when Supabase is available. Customers and reviews use shared services. Orders and dashboard metrics remain isolated demo data and reset when the page reloads."}
           </div>
           <div className="mt-6 sm:mt-8">{children}</div>
         </main>

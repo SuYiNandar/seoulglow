@@ -23,7 +23,7 @@ export function sameReview(first: Review, second: Review) {
     first.rating === second.rating && first.comment === second.comment;
 }
 
-// Run inside store.update so comparison uses the latest data under the storage lock.
+// Run inside store.update against its latest snapshot. Shared writes also use server version checks.
 // Never replace the entire saved list with the list captured when editing began.
 export function applyReviewEdit(current: Review[], original: Review, changes: ReviewChanges): Review[] {
   if (!isValidReviewEdit(changes)) {
@@ -42,6 +42,7 @@ export function applyReviewEdit(current: Review[], original: Review, changes: Re
 }
 
 export function reviewSummary(reviews: Review[]) {
+  reviews = reviews.filter(review => !review.isHidden);
   return {
     reviewCount: reviews.length,
     averageRating: reviews.length

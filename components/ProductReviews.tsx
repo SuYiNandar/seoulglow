@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import ReviewEditForm from "@/components/ReviewEditForm";
 import {
   buildReview,
@@ -28,8 +29,12 @@ export default function ProductReviews({
 }: ProductReviewsProps) {
   const store = getReviewStore(productId);
   const { data: reviews, isLoaded, error: storageError } = useStoredData(store);
-  const { averageRating } = reviewSummary(reviews);
+  const { averageRating, reviewCount } = reviewSummary(reviews);
+  const account = store.getSnapshot();
+  const accountAware = account.viewerId !== undefined;
+  const [draftOwner, setDraftOwner] = useState(account.viewerId);
   const [name, setName] = useState("");
+  const authorName = accountAware ? account.viewerName ?? "" : name;
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [error, setError] = useState("");
@@ -39,7 +44,12 @@ export default function ProductReviews({
   const [editError, setEditError] = useState("");
   const [notice, setNotice] = useState("");
   const editCommentRef = useRef<HTMLTextAreaElement | null>(null);
-  const activeEditor = editor?.productId === productId ? editor : null;
+  // Reset private drafts when identity changes; React rerenders before committing the UI.
+  if (accountAware && draftOwner !== account.viewerId) {
+    setDraftOwner(account.viewerId); setName(""); setRating(5); setComment("");
+    setEditor(null); setEditError(""); setError(""); setNotice("");
+  }
+  const activeEditor = editor?.productId === productId && (!accountAware || (isLoaded && editor.ownerId === account.viewerId)) ? editor : null;
   const editingId = activeEditor?.original.id;
   useEffect(() => {
     if (editingId) editCommentRef.current?.focus();
@@ -51,8 +61,8 @@ export default function ProductReviews({
   const displayedReviews = getDisplayedReviews(reviews, activeEditor, latestEditedReview);
 
   function startEditing(review: Review) {
-    if (saving.current || activeEditor) return;
-    setEditor({ productId, original: { ...review }, rating: review.rating, comment: review.comment });
+    if (saving.current || activeEditor || review.source === "demo" || review.canEdit === false) return;
+    setEditor({ productId, ownerId: account.viewerId, original: { ...review }, rating: review.rating, comment: review.comment });
     setEditError("");
     setNotice("");
   }
@@ -64,9 +74,9 @@ export default function ProductReviews({
     setNotice("");
   }
 
-  function loadLatestReview() {
+  async function loadLatestReview() {
     if (!activeEditor || saving.current) return;
-    store.refresh();
+    await store.refresh();
     const snapshot = store.getSnapshot();
     if (snapshot.error) {
       setEditError(snapshot.error);
@@ -77,7 +87,7 @@ export default function ProductReviews({
       setEditError(EDIT_DELETED_ERROR);
       return;
     }
-    setEditor({ productId, original: { ...latest }, rating: latest.rating, comment: latest.comment });
+    setEditor({ productId, ownerId: account.viewerId, original: { ...latest }, rating: latest.rating, comment: latest.comment });
     setEditError("");
     setNotice("");
   }
@@ -113,7 +123,9 @@ export default function ProductReviews({
     event.preventDefault();
     if (!isLoaded || saving.current) return;
     setNotice("");
-    const newReviewError = getNewReviewError(name, rating, comment);
+    const newReviewError = accountAware
+      ? (!account.viewerId || !authorName ? "Sign in to write a review." : !isValidReviewEdit({ rating, comment }) ? EDIT_VALIDATION_ERROR : "")
+      : getNewReviewError(name, rating, comment);
     if (newReviewError) {
       setError(newReviewError);
       return;
@@ -124,7 +136,7 @@ export default function ProductReviews({
     setError("");
     try {
       const newReview = buildReview(
-        name,
+        authorName,
         rating,
         comment,
         crypto.randomUUID(),
@@ -144,6 +156,8 @@ export default function ProductReviews({
   }
 
   async function handleDeleteReview(reviewId: string) {
+    const target = reviews.find(review => review.id === reviewId);
+    if (!target || target.source === "demo" || target.canEdit === false) return;
     if (saving.current || !window.confirm("Are you sure you want to delete this review?")) return;
     setNotice("");
     saving.current = true;
@@ -166,24 +180,29 @@ export default function ProductReviews({
         <h2 className="mt-2 font-serif text-3xl text-[#29252A]">
           Ratings & Reviews
         </h2>
-        <p className="mt-3 text-sm text-gray-600">Demo reviews are saved in this browser only. They are not verified purchases or shared with other customers.</p>
+        <p className="mt-3 text-sm text-gray-600">Customer reviews are shared across the store. Sample entries are labelled Demo review and are read-only. Reviews are not verified purchases.</p>
 
-        {isLoaded && reviews.length > 0 && (
+        {isLoaded && reviewCount > 0 && (
           <p className="mt-3 text-gray-600">
             <span className="font-semibold text-[#A94D6B]">
               ★ {averageRating.toFixed(1)} / 5
             </span>
             {" · "}
-            {reviews.length} review(s)
+            {reviewCount} review(s)
+            {reviews.some(review => review.source === "demo") && " · Includes labelled demo reviews"}
           </p>
         )}
       </div>
 
       {(error || storageError) && (
-        <p id={`review-error-${productId}`} role="alert" className="mb-6 text-sm text-red-600">{error || storageError}</p>
+        <div className="mb-6">
+          <p id={`review-error-${productId}`} role="alert" className="text-sm text-red-600">{error || storageError}</p>
+          {storageError && <button type="button" onClick={() => { void store.refresh(); }} className="mt-2 min-h-11 text-sm text-[#704A58] underline">Reload reviews</button>}
+        </div>
       )}
       {notice && <p role="status" className="mb-6 text-sm text-green-700">{notice}</p>}
 
+      {accountAware && !account.viewerId && isLoaded && <p className="mb-4 text-sm text-[#704A58]"><Link href={`/login?next=/products/${productId}`} className="underline">Sign in</Link> to write a review.</p>}
       <div className="grid gap-10 lg:grid-cols-2">
         <form
           onSubmit={handleSubmit}
@@ -205,7 +224,8 @@ export default function ProductReviews({
             required
             maxLength={60}
             disabled={isSaving}
-            value={name}
+            value={accountAware && !isLoaded ? "" : authorName}
+            readOnly={accountAware}
             onChange={(event) => setName(event.target.value)}
             placeholder="Enter your name"
             className="mt-2 w-full rounded-xl border border-[#E8D8DD] px-4 py-3 outline-none focus:border-[#C76E8B]"
@@ -246,14 +266,14 @@ export default function ProductReviews({
             rows={4}
             maxLength={1000}
             disabled={isSaving}
-            value={comment}
+            value={accountAware && !isLoaded ? "" : comment}
             onChange={(event) => setComment(event.target.value)}
             placeholder="Share your experience with this product..."
             className="mt-2 w-full resize-y rounded-xl border border-[#E8D8DD] px-4 py-3 outline-none focus:border-[#C76E8B]"
           />
           <button
             type="submit"
-            disabled={!isLoaded || isSaving}
+            disabled={!isLoaded || isSaving || (accountAware && !account.viewerId)}
             className="mt-6 w-full rounded-full bg-[#A94D6B] px-6 py-3 font-semibold text-white transition hover:bg-[#943E59] disabled:opacity-50"
           >
             Submit Review
@@ -291,6 +311,8 @@ export default function ProductReviews({
                       ).toLocaleDateString()}
                     </span>
                   </div>
+                  {review.source === "demo" && <p className="mt-2 text-xs font-semibold text-[#704A58]">Demo review · sample feedback</p>}
+                  {review.isHidden && <p className="mt-2 text-xs text-[#704A58]">Hidden from public · only you can see this review</p>}
                   <p
                     className="mt-2 text-lg text-[#E6AC49]"
                     aria-label={`${review.rating} out of 5 stars`}
@@ -321,7 +343,7 @@ export default function ProductReviews({
                     />
                   )}
 
-                  <div className="mt-5 flex flex-wrap justify-end gap-3 border-t border-[#F0E4E7] pt-4">
+                  {review.source !== "demo" && review.canEdit !== false && <div className="mt-5 flex flex-wrap justify-end gap-3 border-t border-[#F0E4E7] pt-4">
                     <button
                       type="button"
                       disabled={isSaving || Boolean(activeEditor)}
@@ -341,7 +363,7 @@ export default function ProductReviews({
                     >
                       Delete Review
                     </button>
-                  </div>
+                  </div>}
                 </article>
               ))}
             </div>

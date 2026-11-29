@@ -1,11 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import {
-  useAdminDemo,
-  type AdminActionResult,
-} from "@/context/AdminDemoContext";
-import type { AdminReview } from "@/data/admin-demo";
+import type { DirectoryReview } from "@/lib/reviews/shared";
 import {
   formatAdminDate,
   formatAdminDateTime,
@@ -13,26 +8,17 @@ import {
 import AdminDialog from "@/components/admin/AdminDialog";
 import AdminStatusBadge from "@/components/admin/AdminStatusBadge";
 import {
-  AdminFeedback,
-  adminDangerButtonClass,
-  adminPrimaryButtonClass,
+  adminSecondaryButtonClass,
 } from "@/components/admin/AdminUi";
 import RatingStars from "@/components/admin/reviews/RatingStars";
 
 type ReviewDialogProps = {
-  review: AdminReview | null;
+  review: DirectoryReview | null;
   onClose: () => void;
 };
 
 export default function ReviewDialog({ review, onClose }: ReviewDialogProps) {
-  const { updateReviewVisibility } = useAdminDemo();
-  const [feedback, setFeedback] = useState<AdminActionResult | null>(null);
-
   if (!review) return null;
-
-  function toggleVisibility() {
-    setFeedback(updateReviewVisibility(review!.id, !review!.isHidden));
-  }
 
   return (
     <AdminDialog
@@ -42,7 +28,6 @@ export default function ReviewDialog({ review, onClose }: ReviewDialogProps) {
       description={`${review.productName} · ${formatAdminDateTime(review.createdAt)}`}
     >
       <div className="space-y-6">
-        <AdminFeedback result={feedback} />
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#FBF4F1] px-4 py-4">
           <div>
@@ -69,7 +54,7 @@ export default function ReviewDialog({ review, onClose }: ReviewDialogProps) {
             “{review.comment}”
           </p>
           <footer className="mt-3 text-xs text-[#8A7872]">
-            {review.authorName} · Demo review {review.id}
+            {review.authorName} · {review.source === "demo" ? "Demo review" : "Customer review"} {review.id}
           </footer>
         </blockquote>
 
@@ -102,17 +87,15 @@ export default function ReviewDialog({ review, onClose }: ReviewDialogProps) {
 
         <div className="flex flex-col gap-3 border-t border-[#EDE2DD] pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-md text-xs leading-5 text-[#7B6C67]">
-            This moderation action only changes the admin demo session. It does
-            not touch customer browser reviews or Supabase.
+            Read-only review. Demo entries are sample feedback, not customer purchases.
+            Current database policies do not permit administrator hide/restore updates.
           </p>
           <button
             type="button"
-            onClick={toggleVisibility}
-            className={
-              review.isHidden ? adminPrimaryButtonClass : adminDangerButtonClass
-            }
+            disabled
+            className={adminSecondaryButtonClass}
           >
-            {review.isHidden ? "Restore review" : "Hide review"}
+            Read-only
           </button>
         </div>
       </div>

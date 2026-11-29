@@ -27,10 +27,10 @@ export function getAdminReviewMetrics(
   };
 }
 
-export function filterAdminReviews(
-  reviews: AdminReview[],
+export function filterAdminReviews<T extends AdminReview>(
+  reviews: T[],
   filters: AdminReviewFilters = {},
-): AdminReview[] {
+): T[] {
   const search = filters.search?.trim().toLowerCase() ?? "";
   const rating = filters.rating ?? "all";
   const visibility = filters.visibility ?? "all";
