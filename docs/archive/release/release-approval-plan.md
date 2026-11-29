@@ -1,10 +1,12 @@
 # Combined release approval plan
 
-Prepared November 28, 2026. **The user subsequently approved this plan.** Repository creation/main push and production deployment are complete; see [actual release results](production-release-report.md). The steps below retain the original approval scope.
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
+Prepared November 28, 2026. **The user subsequently approved this plan.** Repository creation/main push and production deployment are complete; see [actual release results](../../production-release-report.md). The steps below retain the original approval scope.
 
 ## Evidence and scope
 
-[Schema/security comparison](security-schema-verification.md) reviewed all 32 supplied checks. No critical mismatch was identified in that scope. The RPC/trigger bodies match recovered SQL exactly; #108 path/order/version matches the E2E baseline. Broad anon/authenticated sequence privileges are an explicitly disclosed non-blocking conditional availability risk; full API reachability is not certified. Live product-write/private draft-image integration and hosted behavior remain unverified. Approval accepts these limitations for an app-only release, not as a claim they passed.
+[Schema/security comparison](../../security-schema-verification.md) reviewed all 32 supplied checks. No critical mismatch was identified in that scope. The RPC/trigger bodies match recovered SQL exactly; #108 path/order/version matches the E2E baseline. Broad anon/authenticated sequence privileges are an explicitly disclosed non-blocking conditional availability risk; full API reachability is not certified. Live product-write/private draft-image integration and hosted behavior remain unverified. Approval accepts these limitations for an app-only release, not as a claim they passed.
 
 ## Actions covered by the requested single approval
 

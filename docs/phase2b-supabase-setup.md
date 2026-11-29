@@ -1,5 +1,7 @@
 # Phase 2B — Supabase Setup
 
+> Historical setup instructions. The project has since been installed and deployed; the statements below describe the original preparation milestone. This path is retained because automated tests read it. Do not reapply migrations, seed data, or bootstrap roles. See the [documentation index](README.md) and [schema/security comparison](security-schema-verification.md).
+
 Do not run these steps until the migration files are approved. They have not been applied to any project.
 
 ## 1. Create the Supabase project

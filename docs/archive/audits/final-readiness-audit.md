@@ -1,5 +1,7 @@
 # SeoulGlow final readiness audit
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 Audit date: November 28, 2026 (Asia/Bangkok). CSC350 deadline: November 30, 2026.
 
 **Current follow-up:** the user approved focused upload-size and image-cache fixes after the investigation. See section 11 for implemented changes and final validation. Sections 1–4 and 6–10 retain the investigation baseline; their proposed upload/cache work is superseded by section 11. The Next.js navigation investigation is closed (section 5).
@@ -206,7 +208,7 @@ The user approved the focused application fixes in this follow-up: 4 MiB total u
 - Every image-proxy response, including 404/503, now sends private no-store/max-age=0/must-revalidate, Vary: Cookie and nosniff. The authorization flow remains anonymous active-image read followed by guarded admin fallback.
 - **Optimizer cache gap addressed:** Next's image optimizer has an independent shared cache and does not forward authentication headers. Product cards, galleries/thumbnails and cart now bypass it for `/api/product-images/file/` URLs, matching the existing unoptimized admin images. `next.config.ts` allows optimization only for static `/products/**` and `/images/**` paths with no query string, preventing direct optimization requests for the Storage proxy. Local image optimization and existing page styling remain in place.
 - The existing 26 MiB proxy clone allowance remains unchanged; it is not the upload acceptance limit. Application code bounds the request at 4 MiB. No Vercel beta opt-in or hosting setting was changed.
-- Added [read-only reconciliation checklist](migration-reconciliation-checklist.md) and [supplemental SELECT queries](migration-reconciliation-readonly.sql). These are prepared artifacts, not remote execution results. Local migration and proposal hashes remain unchanged.
+- Added [read-only reconciliation checklist](../../migration-reconciliation-checklist.md) and [supplemental SELECT queries](../../migration-reconciliation-readonly.sql). These are prepared artifacts, not remote execution results. Local migration and proposal hashes remain unchanged.
 - README, professor guide and presentation guide now attribute the already-applied migration/basic live CRUD to the user and reflect the new upload contract/test count. Historical refactor/audit reports remain historical.
 
 ### Regression evidence

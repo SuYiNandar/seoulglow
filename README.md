@@ -2,9 +2,9 @@
 
 A Korean beauty shop built as a Computer Science student project with Next.js App Router, React, TypeScript, and Tailwind CSS. Prices are displayed in Thai baht.
 
-This is an academic demo. Checkout does not charge money, and cart, orders, and reviews stay in the browser. The public catalog reads active products from Supabase. Supabase Auth provides cookie-based sign-in. Admin product/image CRUD requires the image-management migration; other admin sections use simulated in-memory data.
+This is an academic demo. Checkout does not charge money, and cart, orders, and reviews stay in the browser. The public catalog reads active products from Supabase. Supabase Auth provides cookie-based sign-in. Signed-in wishlists use the existing Supabase `wishlist_items` table and are isolated by verified user ID and RLS; guests must sign in to save favorites. Admin product/image CRUD requires the image-management migration; other admin sections use simulated in-memory data.
 
-See the [final refactor report](docs/refactor-final-report.md), [code explanation for the professor](docs/code-explanation-for-professor.md), [presentation guide](docs/presentation-guide.md), and [historical audit](docs/final-audit.md). The user reports that the image-management migration has since been applied and basic live admin CRUD/uploads verified. See the [current readiness audit](docs/final-readiness-audit.md) for remaining manual checks and [read-only migration reconciliation preparation](docs/migration-reconciliation-checklist.md); do not reapply the migration based on older reports.
+Start with the [documentation index](docs/README.md). For the live code examination, use the [Code Viva Study Guide](docs/CODE-VIVA-STUDY-GUIDE.md), reviewed against sanitized source commit `ed10221`. The [production release record](docs/production-release-report.md), [browser verification report](docs/final-e2e-testing-report.md#current-completion-matrix), and [schema/security comparison](docs/security-schema-verification.md) distinguish completed checks from unverified live write workflows. Historical reports are retained under `docs/archive/`; do not replay migrations or setup SQL based on them.
 
 ## Running the project
 
@@ -23,7 +23,7 @@ For local Supabase, copy the `API_URL` and `ANON_KEY` printed by `npx supabase s
 Open http://localhost:3000. Admin access requires `role = 'admin'` in `public.profiles`. For a production build:
 
 ```bash
-npm run build
+npm run build -- --webpack
 npm run start
 ```
 
@@ -109,19 +109,19 @@ An edit keeps a copy of the review as it was when editing started. Just before s
 - **Web Locks:** Supported browsers serialize writes from different tabs. The fallback re-reads immediately before writing but cannot guarantee atomic writes across tabs.
 - **Busy refs and state:** A ref blocks a second action immediately, before React has re-rendered. State controls disabled buttons and visible feedback. Both serve a purpose.
 
-The storage keys stay unchanged: `seoulglow-cart`, `seoulglow-wishlist`, `seoulglow-orders`, and `seoulglow-reviews-{productId}`.
+The local cart, order and review keys stay unchanged: `seoulglow-cart`, `seoulglow-orders`, and `seoulglow-reviews-{productId}`. The legacy `seoulglow-wishlist` value is preserved untouched but is no longer displayed or automatically assigned to an account. Wishlist requests use the signed-in identity; login/logout notifications clear the previous view across tabs, and stale responses are discarded.
 
 ## Before presenting the project
 
 Run the checks above, then use a fresh browser profile to test checkout and add/edit/delete reviews, including a conflict between two tabs. Check 375px, 768px, and 1440px widths. Keep existing browser data intact.
 
-Remaining limitations include browser-only storefront persistence, simulated Admin Dashboard data, basic checkout-field validation, external browser tooling without an integrated CI browser/visual test suite, and no application-level auth rate limiting. The pink/beige interface deliberately uses a light color scheme so form text stays readable when the operating system prefers dark mode.
+Remaining limitations include browser-local cart, customer orders and reviews, simulated Admin Dashboard data, basic checkout-field validation, external browser tooling without an integrated CI browser/visual test suite, and no application-level auth rate limiting. The pink/beige interface deliberately uses a light color scheme so form text stays readable when the operating system prefers dark mode.
 
-See [Phase 1 stabilization QA](docs/phase1-stabilization-qa.md) for the Navbar investigation, Git protection notes, and repeatable Mac browser checks.
+See [Phase 1 stabilization QA](docs/archive/phases/phase1-stabilization-qa.md) for the Navbar investigation, Git protection notes, and repeatable Mac browser checks.
 
-## Final deployment preparation
+## Deployment and verification
 
-See [final deployment readiness](docs/final-deployment-readiness.md) for the current validation baseline, recovered migration comparison, GitHub publication plan, Vercel settings and remaining blockers. [Browser verification](docs/final-e2e-testing-report.md) distinguishes isolated tests from live read-only evidence and unverified live writes. Do not replay migrations to reconcile history.
+The [schema/security comparison](docs/security-schema-verification.md) records the completed supplied-evidence review and remaining limitations. [Browser verification](docs/final-e2e-testing-report.md#current-completion-matrix) distinguishes isolated tests from live read-only evidence and unverified live writes. The [archived deployment preparation](docs/archive/release/final-deployment-readiness.md) preserves the earlier plan. App deployment and migration-history reconciliation are separate; do not replay migrations to reconcile history.
 
 ## Production release
 

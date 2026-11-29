@@ -74,3 +74,18 @@ next-env.d.ts
 /docs/e2e-evidence/live*.png
 /docs/e2e-evidence/initial-*
 /docs/e2e-evidence/mock-failure.png
+
+# Private exports and local backups (keep source SQL and intentional evidence visible)
+/backups/
+/private-exports/
+/private-evidence/
+*.dump
+*.dump.gz
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.bak
+*.backup
+*.orig
+*.rej
+*~

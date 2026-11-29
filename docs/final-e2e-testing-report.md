@@ -1,5 +1,7 @@
 # SeoulGlow final browser and end-to-end verification
 
+> Reading order: use the [current completion matrix](#current-completion-matrix) for the latest local baseline (181 automated tests, 14 isolated browser scenarios and 10 axe scans). Earlier sections preserve the initial 179-test baseline and findings before follow-up fixes. See the [production release record](production-release-report.md) for hosted read-only smoke checks; live product/image writes remain unverified.
+
 Date: November 28, 2026 (Asia/Bangkok). CSC350 deadline: November 30, 2026.
 
 **Approved follow-up:** the accessibility fixes have now been implemented. The original sections below describe the initial audit and are superseded by the final approved-follow-up section for current results. Live testing uses only the one journaled fixture; #108 and all pre-existing products remain protected.

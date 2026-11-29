@@ -1,5 +1,6 @@
 "use client";
 
+import { announceAuthChange } from "@/lib/auth/auth-change";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -20,6 +21,7 @@ export default function LogoutButton({
     setError("");
     setIsPending(true);
 
+    announceAuthChange(true);
     try {
       const response = await fetch("/api/auth/logout", {
         method: "POST",
@@ -36,6 +38,8 @@ export default function LogoutButton({
     } catch {
       setError("Could not sign out. Try again.");
       setIsPending(false);
+    } finally {
+      announceAuthChange(false);
     }
   }
 

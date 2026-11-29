@@ -1,5 +1,7 @@
 # Remote schema and security comparison
 
+> Snapshot evidence, not a new audit. The closing account/project discovery notes predate deployment; see the [production release record](production-release-report.md) for the later outcome. The schema comparison and disclosed sequence-privilege/migration-history limitations remain preserved below.
+
 Reviewed November 28, 2026. The user executed the read-only SQL; the agent did not rerun it or modify the database. Result snapshot: 2026-11-28 13:28:11 UTC (20:28:11 Asia/Bangkok), inspection role postgres. All 32 named check results are present.
 
 ## Evidence

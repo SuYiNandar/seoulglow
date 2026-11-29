@@ -1,5 +1,7 @@
 # SeoulGlow product photographs
 
+> Static-asset reference. The current storefront reads active products and ordered images from Supabase. Editing `data/products.ts` alone does not update the live catalog. The instructions below preserve the original static-photo integration; use the authorized admin product/image workflow for database-backed gallery changes. Preserve the listed asset filenames and image permissions.
+
 The seven user-supplied JPEG photographs are connected through `PRODUCT_IMAGES` in `data/products.ts` using their original filenames. Do not rename the files; `roung.jpeg` is intentionally spelled exactly as supplied.
 
 | Product ID | Exact filename | Required product/variant |

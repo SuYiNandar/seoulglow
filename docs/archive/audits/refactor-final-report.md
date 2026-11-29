@@ -1,5 +1,7 @@
 # SeoulGlow refactor: final A–H report
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 Date: November 26, 2026. Submission deadline: November 30, 2026.
 
 All six refactoring batches are complete. The application still builds, all 162 automated tests pass, and no remote Supabase data, migration, deployment, commit, or push was performed. This report describes the refactor. The earlier database and live-verification audit remains in [final-audit.md](final-audit.md); its November 22 test count is superseded by this report.
@@ -140,5 +142,5 @@ The tests use Node's built-in runner, a local TypeScript transpile loader, mocke
    - `lib/auth/dal.ts` and `lib/auth/guards.ts`
    - `app/api/admin/products/route.ts`, `lib/product-images/admin-api.ts`, and `lib/product-images/admin-request.ts`
    - `lib/product-images/server.ts` and the image-management migration
-7. Use [code-explanation-for-professor.md](code-explanation-for-professor.md) for the walkthrough and [presentation-guide.md](presentation-guide.md) for the short demonstration sequence.
+7. Use [code-explanation-for-professor.md](../professor/code-explanation-for-professor.md) for the walkthrough and [presentation-guide.md](../professor/presentation-guide.md) for the short demonstration sequence.
 8. Do not deploy, commit, push, reset Git, clear browser storage, or apply remote SQL unless explicitly requested.

@@ -1,8 +1,10 @@
 # SeoulGlow final audit and verification
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 Audit date: November 22, 2026. Submission deadline: November 30, 2026.
 
-> Final refactor update, November 26, 2026: all six refactoring batches are complete. Current checks are 162 passing tests, a clean typecheck, a clean lint run, and a successful 32-page `npm run build -- --webpack`. See the [final A–H refactor report](refactor-final-report.md) and the [code explanation for the professor](code-explanation-for-professor.md). The 157-test references below describe the earlier November 22 audit and are retained as historical evidence.
+> Final refactor update, November 26, 2026: all six refactoring batches are complete. Current checks are 162 passing tests, a clean typecheck, a clean lint run, and a successful 32-page `npm run build -- --webpack`. See the [final A–H refactor report](refactor-final-report.md) and the [code explanation for the professor](../professor/code-explanation-for-professor.md). The 157-test references below describe the earlier November 22 audit and are retained as historical evidence.
 
 The customer catalog now reads active Supabase products throughout the shopping flow. Live read-only checks returned the seven active IDs 101–107 and excluded retired IDs. TypeScript, ESLint, and 157 automated tests pass. The project is **not yet fully demonstration-ready**: the connected database is missing the image-management migration columns, Turbopack is blocked by a local worker permission error, and full responsive/authenticated browser testing remains outstanding. The Webpack production build and desktop shop styling are now verified.
 
@@ -115,7 +117,7 @@ The tests were updated for the intended database-backed contract, not disabled. 
 
 ### 1 Complete the image-management schema
 
-Review [the existing additive migration](../supabase/migrations/20261119000100_product_image_management.sql) and [the read-only SQL audit](supabase-readonly-audit.sql) in the connected Supabase project's SQL editor. The first two schema/RLS migrations appear at least partly installed because public product reads work; do not replay them blindly. The three image-specific columns were independently confirmed absent.
+Review [the existing additive migration](../../../supabase/migrations/20261119000100_product_image_management.sql) and [the read-only SQL audit](../../supabase-readonly-audit.sql) in the connected Supabase project's SQL editor. The first two schema/RLS migrations appear at least partly installed because public product reads work; do not replay them blindly. The three image-specific columns were independently confirmed absent.
 
 Before applying anything, inspect migration history and existing RPC/policy/bucket names; check `product_images` has no existing `sort_order` outside 0–4. If a `product-images` bucket already exists, verify that it is private, has the 5 MB limit and allows only WebP; the migration's `ON CONFLICT DO NOTHING` deliberately preserves existing bucket settings. If some objects already exist, reconcile that partial state rather than replaying `CREATE` statements blindly.
 
@@ -137,11 +139,11 @@ Verify admin/customer login, sign-out, customer denial on admin routes, registra
 
 ### 5 Present the actual persistence boundaries
 
-Use the [presentation guide](presentation-guide.md). Explain that products, image metadata/uploads and auth are the intended Supabase-backed features; customer carts/wishlists/reviews/orders are browser demos and other admin sections are isolated simulations. Customer local orders will not appear in the admin order table. The deadline does not justify claiming otherwise.
+Use the [presentation guide](../professor/presentation-guide.md). Explain that products, image metadata/uploads and auth are the intended Supabase-backed features; customer carts/wishlists/reviews/orders are browser demos and other admin sections are isolated simulations. Customer local orders will not appear in the admin order table. The deadline does not justify claiming otherwise.
 
 ## F Professor preparation
 
-The [presentation guide](presentation-guide.md) explains the actual components, hooks, props, APIs, CRUD, Supabase queries, auth, relationships, money, image uploads and concurrency. It includes likely questions with short answers and a demonstration sequence. Use it alongside the feature-status table so the presentation accurately distinguishes database-backed features from demos.
+The [presentation guide](../professor/presentation-guide.md) explains the actual components, hooks, props, APIs, CRUD, Supabase queries, auth, relationships, money, image uploads and concurrency. It includes likely questions with short answers and a demonstration sequence. Use it alongside the feature-status table so the presentation accurately distinguishes database-backed features from demos.
 
 ## November 22 recovery regression fixes and build follow-up
 

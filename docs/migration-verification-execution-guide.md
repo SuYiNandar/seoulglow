@@ -1,5 +1,7 @@
 # Read-only remote verification: exact execution guide
 
+> Retained verification procedure. Both read-only queries were subsequently run by the user and their results reviewed in [security-schema-verification.md](security-schema-verification.md). Pending-evidence and release-approval language below records the earlier stage. The [production release record](production-release-report.md) documents deployment; no SQL rerun is requested.
+
 Reviewed November 28, 2026. No remote SQL was executed by the agent.
 
 ## Consolidated execution (preferred; supersedes the per-statement steps below)
@@ -69,6 +71,6 @@ Historical November 26 results (14 products/7 images, rollback absence, post-com
 
 ## Release gate
 
-Current remote security/compatibility findings remain **pending evidence**, not PASS. Once results arrive, compare definitions and privileges before proposing any changes. Do not repeat completed UI/test audits. GitHub/Vercel preparation is already in [the readiness report](final-deployment-readiness.md).
+Current remote security/compatibility findings remain **pending evidence**, not PASS. Once results arrive, compare definitions and privileges before proposing any changes. Do not repeat completed UI/test audits. GitHub/Vercel preparation is already in [the readiness report](archive/release/final-deployment-readiness.md).
 
 After the comparison clears critical issues, prepare a concrete reviewed file allowlist, commit description, target repository/branch, deployment project/host/environment and smoke-test scope, then request **one combined approval for commit, push and deployment**. No such actions are authorized by this guide. Any necessary schema/history change remains a separate decision; do not reapply or repair migrations.

@@ -1,5 +1,7 @@
 # Korean beauty catalog replacement
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 The active catalog uses IDs 101–107. All prices are the requested illustrative Thai-baht demo prices, not verified retail prices. The premium UI and optional `images` gallery field are retained.
 
 ## Active products and required photographs
@@ -16,7 +18,7 @@ The user has supplied seven photographs, now connected at the paths below. Each 
 | 106 | Peripera original Ink Mood Glowy Tint, #03 Rose In Mind | 350 | ink.jpeg |
 | 107 | dasique Shadow Palette #01 Sugar Brownie | 990 | sugar.jpeg |
 
-All assigned files now exist. Their original filenames are wired in `PRODUCT_IMAGES`. See [the image integration guide](../public/products/README.md) for maintenance and extra-gallery instructions. The Peripera and dasique photos contain promotional text/backgrounds, which are deliberately preserved.
+All assigned files now exist. Their original filenames are wired in `PRODUCT_IMAGES`. See [the image integration guide](../../../public/products/README.md) for maintenance and extra-gallery instructions. The Peripera and dasique photos contain promotional text/backgrounds, which are deliberately preserved.
 
 Homepage Featured Products explicitly uses 101, 103, 106, 107 in that order. Best Sellers retains its existing demo section and reads the new catalog. Search and sorting use the same catalog; category filters are Skincare, Sun Care and Makeup. The homepage's retired Lip Care/Body Care category links were replaced with Sun Care, using a neutral background because no matching category asset was available. Existing generic hero/category artwork was not relabeled as one of the new products.
 

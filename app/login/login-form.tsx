@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { announceAuthChange } from "@/lib/auth/auth-change";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import AuthField from "@/components/auth/AuthField";
@@ -36,6 +37,7 @@ export default function LoginForm() {
     setError("");
     setIsSubmitting(true);
 
+    announceAuthChange(true);
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
@@ -62,6 +64,7 @@ export default function LoginForm() {
     } catch {
       setError("Could not reach the sign-in service. Try again.");
     } finally {
+      announceAuthChange(false);
       setIsSubmitting(false);
     }
   }

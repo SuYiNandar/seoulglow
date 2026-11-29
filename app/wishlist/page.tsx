@@ -32,7 +32,7 @@ export default function WishlistPage() {
           My Wishlist
         </h1>
         <p className="mt-3 text-gray-600">
-          Your favorites, saved in this browser only.
+          Your favorites, saved to your account. Sign in to view or save products.
         </p>
 
         <CatalogFeedback loading={loading} error={error} onRetry={reload} />

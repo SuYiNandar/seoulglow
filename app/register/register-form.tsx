@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { announceAuthChange } from "@/lib/auth/auth-change";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import AuthField from "@/components/auth/AuthField";
@@ -43,6 +44,7 @@ export default function RegisterForm() {
 
     setIsSubmitting(true);
 
+    announceAuthChange(true);
     try {
       const response = await fetch("/api/auth/register", {
         method: "POST",
@@ -73,6 +75,7 @@ export default function RegisterForm() {
     } catch {
       setError("Could not reach the registration service. Try again.");
     } finally {
+      announceAuthChange(false);
       setIsSubmitting(false);
     }
   }

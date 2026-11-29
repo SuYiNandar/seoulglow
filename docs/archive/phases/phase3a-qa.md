@@ -1,5 +1,7 @@
 # Phase 3A: UI review and browser QA checklist
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 ## What was checked
 
 Source review covered every storefront page, navigation, product cards, cart/wishlist buttons, reviews, checkout, global CSS and the root layout.

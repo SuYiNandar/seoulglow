@@ -1,14 +1,16 @@
 # SeoulGlow final deployment readiness
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 Prepared November 28, 2026 (Asia/Bangkok). **Preparation complete within available evidence; production deployment is not yet certified.** No remote query, product/storage write, migration, history repair, commit, push or deployment was performed in Phase 4. The recovered SQL was read as evidence; instructions inside it to run/commit are not authorization to execute it.
 
 ## Production release update
 
-The combined release was approved and executed: private GitHub repository created/main pushed, Vercel Hobby project created, production variables configured, and production deployment Ready at https://seoulglow-mu.vercel.app. Supabase auth URL settings were confirmed saved by the user. Read [the production release report](production-release-report.md) for actual smoke results, the outstanding Git auto-deploy connection and remaining unverified workflows. It supersedes the earlier pre-release/pending approval statements below. No migration/history/data changes occurred.
+The combined release was approved and executed: private GitHub repository created/main pushed, Vercel Hobby project created, production variables configured, and production deployment Ready at https://seoulglow-mu.vercel.app. Supabase auth URL settings were confirmed saved by the user. Read [the production release report](../../production-release-report.md) for actual smoke results, the outstanding Git auto-deploy connection and remaining unverified workflows. It supersedes the earlier pre-release/pending approval statements below. No migration/history/data changes occurred.
 
 ## Current release gate — completed remote evidence comparison
 
-The supplied full 32-check JSON export has now been reviewed. See [the complete schema/security comparison](security-schema-verification.md), which supersedes earlier pending-evidence statements in this report. RPC and trigger bodies match the recovered SQL exactly; all reported integrity/Storage results are confirmed; #108 IDs, ordered paths, status and version match the E2E baseline. No critical mismatch was found within this scope. No SQL was rerun.
+The supplied full 32-check JSON export has now been reviewed. See [the complete schema/security comparison](../../security-schema-verification.md), which supersedes earlier pending-evidence statements in this report. RPC and trigger bodies match the recovered SQL exactly; all reported integrity/Storage results are confirmed; #108 IDs, ordered paths, status and version match the E2E baseline. No critical mismatch was found within this scope. No SQL was rerun.
 
 The missing image migration history row is separate from app-only deployment and does not require replay/repair to deploy. Broad anon/authenticated sequence privileges remain a disclosed, non-blocking hardening/conditional availability risk; no arbitrary sequence manipulation path appears in the supplied functions, but the full exposed API surface is not certified. No permission change is proposed.
 
@@ -18,7 +20,7 @@ Earlier historical/pending sections below preserve the preparation record; this 
 
 ## 1. Completed functionality and validation
 
-The completed validation baseline is **181 automated tests, 14 isolated browser scenarios and 10 axe scans with zero reported violations**, plus TypeScript, ESLint, Webpack production build, npm audit and diff checks passing. These are the preceding phase's results, confirmed by the user's Phase 4 handoff and [E2E report](final-e2e-testing-report.md), not fresh reruns in this documentation phase. Zero axe findings does not certify complete WCAG conformance.
+The completed validation baseline is **181 automated tests, 14 isolated browser scenarios and 10 axe scans with zero reported violations**, plus TypeScript, ESLint, Webpack production build, npm audit and diff checks passing. These are the preceding phase's results, confirmed by the user's Phase 4 handoff and [E2E report](../../final-e2e-testing-report.md), not fresh reruns in this documentation phase. Zero axe findings does not certify complete WCAG conformance.
 
 Completed fixes include action-accurate wishlist accessible names, admin text contrast, a 4 MiB complete multipart-request cap with client preflight/server enforcement and 413 feedback, a 4 MiB processed-image cap, and private no-store image delivery outside Next's shared optimizer. Existing UI layout, guards, redirects and intentional `instant = false` remain preserved. The performance investigation is closed.
 
@@ -70,11 +72,11 @@ These are user-supplied historical results, not newly executed queries. They pre
 
 ### Read-only verification prepared; current remote comparison pending
 
-A [single-result JSON consolidation](final-migration-verification-consolidated.sql) now preserves all 32 checks, with a separate [optional history query](final-migration-history-optional.sql); these are the preferred SQL Editor executions. Neither was remotely executed.
+A [single-result JSON consolidation](../../final-migration-verification-consolidated.sql) now preserves all 32 checks, with a separate [optional history query](../../final-migration-history-optional.sql); these are the preferred SQL Editor executions. Neither was remotely executed.
 
-The verification file has now been statically reviewed: all 32 active statements are read-only SELECT/WITH queries, with no application function calls or sequence advancement. No authorized remote SQL connection is available. See [exact SQL Editor execution instructions and expected values](migration-verification-execution-guide.md).
+The verification file has now been statically reviewed: all 32 active statements are read-only SELECT/WITH queries, with no application function calls or sequence advancement. No authorized remote SQL connection is available. See [exact SQL Editor execution instructions and expected values](../../migration-verification-execution-guide.md).
 
-Use [final read-only verification SQL](final-migration-verification-readonly.sql), sections A–G, and the [existing verification queries](../supabase/proposals/product-image-management.verify.sql). The new script inspects history discovery, columns/types/defaults/constraints/indexes, all RPC/helper overloads and ACLs, trigger definitions/enabled state, grants and sequences, all relevant RLS/Storage policies, private bucket settings, product/image integrity, missing object references, and metadata sizes above **4,194,304 bytes** or unknown. No RPC call, nextval, DDL/DML or cleanup is included. Run dependent sections only after confirming required objects exist. Metadata visibility requires an authorized inspection role; empty/inaccessible results are not proof of absence.
+Use [final read-only verification SQL](../../final-migration-verification-readonly.sql), sections A–G, and the [existing verification queries](../../../supabase/proposals/product-image-management.verify.sql). The new script inspects history discovery, columns/types/defaults/constraints/indexes, all RPC/helper overloads and ACLs, trigger definitions/enabled state, grants and sequences, all relevant RLS/Storage policies, private bucket settings, product/image integrity, missing object references, and metadata sizes above **4,194,304 bytes** or unknown. No RPC call, nextval, DDL/DML or cleanup is included. Run dependent sections only after confirming required objects exist. Metadata visibility requires an authorized inspection role; empty/inaccessible results are not proof of absence.
 
 **Needed from the user:** exported query results from the correct remote project, including the discovered migration history rows/statements if available, full function/trigger/policy definitions, effective grants, bucket configuration, integrity and size inventory. No credentials are needed. SQL Editor execution export would additionally establish whether the recovered file exactly matches what ran. No privileged SQL connector/connection is available to the agent; public app credentials cannot establish this catalog evidence.
 

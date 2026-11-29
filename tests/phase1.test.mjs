@@ -46,7 +46,9 @@ function loader(overrides = {}) {
   return load;
 }
 
+let accountWishlistFixture;
 function browser() {
+  accountWishlistFixture = { ids: [] };
   const data = new Map();
   const events = new EventTarget();
   const listeners = new Map();
@@ -69,7 +71,7 @@ function browser() {
   };
   Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true });
   return {
-    data, failures, listeners, writes: () => writes,
+    data, failures, listeners, accountWishlist: accountWishlistFixture, writes: () => writes,
     fire(type, key) { const event = new Event(type); Object.defineProperty(event, 'key', { value: key }); events.dispatchEvent(event); },
   };
 }
@@ -124,7 +126,25 @@ function harness(overrides = {}) {
       return c.state[i];
     },
   };
-  const load = loader({ ...uiStubs, ...overrides, react: hooks });
+  // Authenticated wishlist-service boundary for UI-only handler tests.
+  // The real account store and server/RLS query contract have separate regressions.
+  const accountStore = {
+    subscribe: () => () => {},
+    getSnapshot: () => ({ wishlist: accountWishlistFixture.ids, userId: 'fixture-user', isLoaded: true, error: null }),
+    getServerSnapshot: () => ({ wishlist: [], userId: null, isLoaded: false, error: null }),
+    async change(id, action) {
+      if (!Number.isSafeInteger(id) || id <= 0) return false;
+      if (action === 'add') {
+        try {
+          const read = overrides['@/lib/catalog/client']?.fetchActiveProducts ?? (async () => load('data/products.ts').products);
+          if (!(await read()).some(product => product.id === id)) return false;
+        } catch { return false; }
+        accountWishlistFixture.ids = [...new Set([...accountWishlistFixture.ids, id])];
+      } else accountWishlistFixture.ids = accountWishlistFixture.ids.filter(saved => saved !== id);
+      return true;
+    },
+  };
+  const load = loader({ ...uiStubs, './account-wishlist-store': { accountWishlistStore: accountStore }, ...overrides, react: hooks });
   const ReviewEditForm = load('components/ReviewEditForm.tsx').default;
 
   // Expand the stateless editor so existing handler tests still exercise its real controls.
@@ -252,7 +272,7 @@ test('cart and wishlist operations persist, reject invalid updates, and reload',
   const wishlist = h.mount(h.load('context/WishlistContext.tsx').WishlistProvider);
   await wishlist.tree.props.value.toggleWishlist(102); wishlist.render();
   assert.equal(wishlist.tree.props.value.isInWishlist(102), true);
-  assert.deepEqual(JSON.parse(b.data.get('seoulglow-wishlist')), [102]);
+  assert.deepEqual(b.accountWishlist.ids, [102]);
   const fresh = h.load('lib/browser-store.ts').createBrowserStore('seoulglow-cart', 'cart', h.load('lib/stored-data.ts').validateCart);
   assert.equal(fresh.getSnapshot().data[0].quantity, 4);
   await wishlist.tree.props.value.removeFromWishlist(102); wishlist.render(); assert.deepEqual(wishlist.tree.props.value.wishlist, []);
@@ -557,11 +577,11 @@ test(`product card (${variant}): keeps product links, images, prices and wishlis
   await nodes(card.tree).find(n => n.type === 'button').props.onClick();
   wishlist.render(); card.render();
   assert.equal(nodes(card.tree).find(n => n.type === 'button').props['aria-pressed'], true);
-  assert.deepEqual(JSON.parse(b.data.get('seoulglow-wishlist')), [product.id]);
+  assert.deepEqual(b.accountWishlist.ids, [product.id]);
   await nodes(card.tree).find(n => n.type === 'button').props.onClick();
   wishlist.render(); card.render();
   assert.equal(nodes(card.tree).find(n => n.type === 'button').props['aria-pressed'], false);
-  assert.deepEqual(JSON.parse(b.data.get('seoulglow-wishlist')), []);
+  assert.deepEqual(b.accountWishlist.ids, []);
 });
 }
 
@@ -1183,8 +1203,9 @@ test('catalog: reading retired cart, wishlist, orders and reviews does not rewri
   assert.equal(b.writes(), 0);
 });
 
-test('catalog: new cart and wishlist additions preserve retired entries until explicit removal', async () => {
+test('catalog: new cart and account wishlist additions preserve retired entries until explicit removal', async () => {
   const b = browser();
+  b.accountWishlist.ids = [1];
   b.data.set('seoulglow-cart', JSON.stringify([retiredItem]));
   b.data.set('seoulglow-wishlist', '[1]');
   const h = harness();
@@ -1193,7 +1214,7 @@ test('catalog: new cart and wishlist additions preserve retired entries until ex
   assert.equal(await cart.tree.props.value.addToCart(item), true); cart.render();
   assert.equal(await wishlist.tree.props.value.toggleWishlist(101), true); wishlist.render();
   assert.deepEqual(JSON.parse(b.data.get('seoulglow-cart')), [retiredItem, { ...item, quantity: 1 }]);
-  assert.deepEqual(JSON.parse(b.data.get('seoulglow-wishlist')), [1, 101]);
+  assert.deepEqual(b.accountWishlist.ids, [1, 101]);
   const cartPage = h.mount(h.load('app/cart/page.tsx').default);
   const wishlistPage = h.mount(h.load('app/wishlist/page.tsx').default);
   for (const page of [cartPage, wishlistPage]) {
@@ -1205,7 +1226,7 @@ test('catalog: new cart and wishlist additions preserve retired entries until ex
   await nodes(cartPage.tree).find(n => n.props?.['aria-label'] === 'Remove Juicy Lasting Tint from cart').props.onClick();
   await nodes(wishlistPage.tree).find(n => n.props?.['aria-label'] === 'Remove Juicy Lasting Tint from wishlist').props.onClick();
   assert.deepEqual(JSON.parse(b.data.get('seoulglow-cart')), [{ ...item, quantity: 1 }]);
-  assert.deepEqual(JSON.parse(b.data.get('seoulglow-wishlist')), [101]);
+  assert.deepEqual(b.accountWishlist.ids, [101]);
 });
 
 test('catalog: checkout rechecks retired entries inside its lock, preserves data, and can retry after removal', async () => {
@@ -1426,7 +1447,7 @@ test('live flow: newly created database ID opens, saves to wishlist/cart, update
   const wishlist = h.mount(h.load('context/WishlistContext.tsx').WishlistProvider);
   assert.equal(await cart.tree.props.value.addToCart(live.product),true); cart.render();
   assert.equal(await wishlist.tree.props.value.toggleWishlist(108),true); wishlist.render();
-  assert.deepEqual(JSON.parse(b.data.get('seoulglow-wishlist')),[108]);
+  assert.deepEqual(b.accountWishlist.ids,[108]);
   assert.equal(await cart.tree.props.value.updateQuantity(108,3),true); cart.render();
   const checkout = h.mount(h.load('app/checkout/page.tsx').default);
   for (const [name,value] of Object.entries(validCustomer)) {

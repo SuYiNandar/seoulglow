@@ -1,8 +1,10 @@
 # SeoulGlow code explanation for the professor
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 This guide explains how the refactored project is organized and how to walk through it in VS Code. It is written for a student presentation: start with the user flow, then open the file that owns each step.
 
-For verification results and remaining limitations, see [refactor-final-report.md](refactor-final-report.md). For the short demonstration sequence, see [presentation-guide.md](presentation-guide.md).
+For verification results and remaining limitations, see [refactor-final-report.md](../audits/refactor-final-report.md). For the short demonstration sequence, see [presentation-guide.md](presentation-guide.md).
 
 ## 1. One-minute overview
 
@@ -284,7 +286,7 @@ What happens:
 12. A creation key makes a retry return the earlier product instead of creating a duplicate.
 13. PATCH retires a product instead of deleting it. Retirement preserves identity and images and removes the product from public sale.
 
-The user reports the image-management migration is applied and basic live admin create/read/price changes and uploads have passed. The [current readiness audit](final-readiness-audit.md) distinguishes those reported results from remaining image-operation/browser checks; migration history still needs read-only reconciliation evidence.
+The user reports the image-management migration is applied and basic live admin create/read/price changes and uploads have passed. The [current readiness audit](../audits/final-readiness-audit.md) distinguishes those reported results from remaining image-operation/browser checks; migration history still needs read-only reconciliation evidence.
 
 ## 11. Walkthrough 7: other admin sections
 

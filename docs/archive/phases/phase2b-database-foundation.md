@@ -1,5 +1,7 @@
 # Phase 2B — Database Foundation
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 Status: prepared but not applied to any Supabase project.
 
 This phase adds database files, security policies, seed data, documentation, and static file tests. It does not add authentication pages, checkout, an admin dashboard, database clients, or any UI changes.

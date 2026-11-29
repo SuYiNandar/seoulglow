@@ -1,5 +1,7 @@
 # Phase 1 stabilization and browser QA
 
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
 ## Scope and Git protection
 
 Only local demo checkout coordination, regression tests, ignore rules, and documentation changed. No dependencies, database, authentication, admin features, deployment, commits, or pushes were added. Existing storage keys, order formats, validation, and design are retained. Tests use in-memory storage; normal browser data is not accessed.

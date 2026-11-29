@@ -1,10 +1,12 @@
 # Image migration reconciliation: read-only preparation
 
+> Historical preparation checklist. The user subsequently supplied the recovered SQL and all 32 verification checks; the completed comparison is in [security-schema-verification.md](security-schema-verification.md). Pending cells below belong to the earlier worksheet. Missing migration history remains unresolved and does not authorize replay or repair. Do not rerun SQL as part of repository cleanup.
+
 Prepared November 28, 2026. The user reports that the image-management migration was manually applied, verified, and preserved existing products. This preparation does not repeat installation or assume the original local migration equals the applied SQL.
 
 ## November 28 recovered evidence update
 
-The user has now supplied the final approved November 26 SQL and historical dry-run/rollback/precommit/post-commit results. Its identity with SQL Editor execution history is not independently established. It differs from both local files below. See [final deployment readiness](final-deployment-readiness.md#2-migration-verification-and-recovered-sql-comparison) for hashes, detailed differences and historical results. Current remote definitions/history still await query-result evidence; the earlier worksheet below predates this recovery. Use the expanded [Phase 4 read-only SQL](final-migration-verification-readonly.sql) for current evidence collection. Do not execute the recovered migration.
+The user has now supplied the final approved November 26 SQL and historical dry-run/rollback/precommit/post-commit results. Its identity with SQL Editor execution history is not independently established. It differs from both local files below. See [final deployment readiness](archive/release/final-deployment-readiness.md#2-migration-verification-and-recovered-sql-comparison) for hashes, detailed differences and historical results. Current remote definitions/history still await query-result evidence; the earlier worksheet below predates this recovery. Use the expanded [Phase 4 read-only SQL](final-migration-verification-readonly.sql) for current evidence collection. Do not execute the recovered migration.
 
 ## Collect evidence
 

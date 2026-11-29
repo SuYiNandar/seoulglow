@@ -1,6 +1,8 @@
 # SeoulGlow presentation guide
 
-Use this guide to explain the implementation in VS Code and demonstrate the actual persistence boundaries. The storefront catalog now comes from Supabase. The user reports that the image migration is applied and basic live CRUD/uploads are verified. Before demonstrating the remaining image operations, complete the rehearsal in [the current readiness audit](final-readiness-audit.md); do not replay migration instructions from the historical audit. For a deeper code walkthrough, see [the professor guide](code-explanation-for-professor.md); for the historical refactor summary, see [the final A–H report](refactor-final-report.md). Current validation is recorded in the readiness audit.
+> Historical record preserved from an earlier milestone. Its test counts, pending items, and execution instructions describe that milestone, not current authorization or deployment status. See the [documentation index](../../README.md) and [production release record](../../production-release-report.md). Do not replay database setup or migrations from this archive.
+
+Use this guide to explain the implementation in VS Code and demonstrate the actual persistence boundaries. The storefront catalog now comes from Supabase. The user reports that the image migration is applied and basic live CRUD/uploads are verified. Before demonstrating the remaining image operations, complete the rehearsal in [the current readiness audit](../audits/final-readiness-audit.md); do not replay migration instructions from the historical audit. For a deeper code walkthrough, see [the professor guide](code-explanation-for-professor.md); for the historical refactor summary, see [the final A–H report](../audits/refactor-final-report.md). Current validation is recorded in the readiness audit.
 
 ## F Professor Q&A preparation
 
